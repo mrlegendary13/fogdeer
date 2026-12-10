@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fogdeer LIVE</title>
+<style>html,body{margin:0;height:100%;background:#050a1f;overflow:hidden;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+.top{position:fixed;top:3vh;left:3vw;display:flex;align-items:center;gap:1.2vw}
+.top img{width:9vw;height:9vw;border-radius:50%;box-shadow:0 0 3vw rgba(160,200,255,.6)}
+h1{margin:0;font-size:5vw;letter-spacing:.05em;text-shadow:0 .3vw 1.5vw #000}
+.tk{font-size:2.2vw;color:#9fe3b8;font-weight:700}
+.live{position:fixed;top:3vh;right:3vw;background:#e0245e;padding:.6vw 1.4vw;border-radius:.6vw;font-weight:800;font-size:1.8vw;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.55}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(5,10,31,.92) 35%);padding:5vh 3vw 3vh;display:flex;justify-content:space-between;align-items:flex-end;gap:2vw}
+.ca{font-size:1.6vw;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);padding:1vw 1.4vw;border-radius:.8vw;font-family:ui-monospace,Menlo,monospace;word-break:break-all;max-width:60vw}
+.ca b{display:block;font-family:system-ui;font-size:1.1vw;color:#9fe3b8;margin-bottom:.3vw}
+.links{text-align:right;font-size:1.6vw;line-height:1.6}
+.q{position:fixed;top:50%;right:4vw;transform:translateY(-50%);max-width:28vw;font-size:2.2vw;font-weight:700;text-align:right;text-shadow:0 .3vw 1.2vw #000;transition:opacity .8s}
+</style></head><body>
+<video src="assets/stream-loop.mp4" autoplay muted loop playsinline></video>
+<div class="top"><img src="assets/logo.png" alt=""><div><h1>FOGDEER</h1><div class="tk">$FOGDEER · Solana · Pump.fun</div></div></div>
+<div class="live">● LIVE</div>
+<div class="q" id="q"></div>
+<div class="bar"><div class="ca"><b>CONTRACT ADDRESS (only trust this one)</b><span id="ca">Coming soon</span></div>
+<div class="links">𝕏 @fogdeersol<br>mrlegendary13.github.io/fogdeer<br><span style="opacity:.6;font-size:1.1vw">Meme coin. No promises. Not financial advice.</span></div></div>
+<script>
+var p=new URLSearchParams(location.search);if(p.get('ca'))document.getElementById('ca').textContent=p.get('ca');
+var qs=['"What if it wasn\'t foggy?"','I AM the fog. 🌫️','The little reindeer made of fog','One dev wallet. No bundles.','Say hi in the chat 👋'],i=0,el=document.getElementById('q');
+function n(){el.style.opacity=0;setTimeout(function(){el.textContent=qs[i++%qs.length];el.style.opacity=1},800)}n();setInterval(n,6000);
+</script></body></html>
