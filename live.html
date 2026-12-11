@@ -17,10 +17,10 @@ h1{margin:0;font-size:5vw;letter-spacing:.05em;text-shadow:0 .3vw 1.5vw #000}
 <div class="top"><img src="assets/logo.png" alt=""><div><h1>FOGDEER</h1><div class="tk">$FOGDEER · Solana · Pump.fun</div></div></div>
 <div class="live">● LIVE</div>
 <div class="q" id="q"></div>
-<div class="bar"><div class="ca"><b>CONTRACT ADDRESS (only trust this one)</b><span id="ca">Coming soon</span></div>
+<div class="bar"><div class="ca"><b>CONTRACT ADDRESS (only trust this one)</b><span id="ca">8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump</span></div>
 <div class="links">𝕏 @fogdeersol<br>mrlegendary13.github.io/fogdeer<br><span style="opacity:.6;font-size:1.1vw">Meme coin. No promises. Not financial advice.</span></div></div>
 <script>
-var p=new URLSearchParams(location.search);if(p.get('ca'))document.getElementById('ca').textContent=p.get('ca');
+var p=new URLSearchParams(location.search);document.getElementById('ca').textContent=p.get('ca')||'8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump';
 var qs=['"What if it wasn\'t foggy?"','I AM the fog. 🌫️','The little reindeer made of fog','One dev wallet. No bundles.','Say hi in the chat 👋'],i=0,el=document.getElementById('q');
 function n(){el.style.opacity=0;setTimeout(function(){el.textContent=qs[i++%qs.length];el.style.opacity=1},800)}n();setInterval(n,6000);
 </script></body></html>

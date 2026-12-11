@@ -64,7 +64,8 @@
     background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px);
     display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
   .ca-label{font-size:.8rem; letter-spacing:2px; text-transform:uppercase; color:var(--muted)}
-  .ca-value{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:clamp(1.1rem,3vw,1.5rem); font-weight:700; color:var(--gold)}
+  .ca-value{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:clamp(.85rem,2.2vw,1.25rem); font-weight:700; color:var(--gold); word-break:break-all}
+  .copy-btn{cursor:pointer; font:inherit; font-weight:700}
   .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:40px}
   .card{padding:22px; border-radius:20px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12)}
   .card h3{margin:0 0 8px; font-size:1.15rem}
@@ -99,9 +100,9 @@
   <nav>
     <div class="brand"><img src="assets/logo.png" alt="Fogdeer logo"><span>Fogdeer <span style="color:var(--green)">$FOGDEER</span></span></div>
     <div class="navlinks">
-      <!-- Replace # with the real X and Pump.fun links after launch -->
-      <a class="btn" href="#" aria-label="X (coming soon)">X</a>
-      <a class="btn primary" href="#" aria-label="Pump.fun (coming soon)">Pump.fun</a>
+      <a class="btn" href="https://x.com/fogdeersol" target="_blank" rel="noopener">X</a>
+      <a class="btn" href="https://dexscreener.com/solana/8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump" target="_blank" rel="noopener">DexScreener</a>
+      <a class="btn primary" href="https://pump.fun/coin/8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump" target="_blank" rel="noopener">Pump.fun</a>
     </div>
   </nav>
 
@@ -112,8 +113,9 @@
       <p class="hook">"But it was foggy."</p>
       <p class="lead">Every December the internet argues about which reindeer is a "system reindeer." Fogdeer is the little reindeer made of fog, the one nobody can see coming until the fog rolls in. Cute, cozy, and here for the debate.</p>
       <div class="cta">
-        <a class="btn primary" href="#">Buy on Pump.fun (soon)</a>
-        <a class="btn" href="#">Follow on X (soon)</a>
+        <a class="btn primary" href="https://pump.fun/coin/8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump" target="_blank" rel="noopener">Buy on Pump.fun</a>
+        <a class="btn" href="https://x.com/fogdeersol" target="_blank" rel="noopener">Follow on X</a>
+        <a class="btn" href="https://dexscreener.com/solana/8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump" target="_blank" rel="noopener">Chart on DexScreener</a>
       </div>
     </div>
     <div class="logo-wrap"><img src="assets/logo.png" alt="Fogdeer, a chubby baby reindeer made of fog with a green scarf holding a lantern"></div>
@@ -122,8 +124,9 @@
   <section class="ca-card" aria-label="Contract address">
     <div>
       <div class="ca-label">Contract address (CA)</div>
-      <div class="ca-value">CA: coming soon</div>
+      <div class="ca-value" id="ca">8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump</div>
     </div>
+    <button class="btn primary copy-btn" id="copyBtn" type="button" data-ca="8BtYXomFA2xWzF3zYXmtoqJ6QrBXRa3Jg3iwF9REpump">Copy CA</button>
     <div style="color:var(--muted); max-width:40ch">Only trust the CA posted on this site and on our official X account. Anything else is fake.</div>
   </section>
 
@@ -159,5 +162,22 @@
 
   <footer>© 2026 Fogdeer · But it was foggy. </footer>
 </main>
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'); if(!btn) return;
+  var ca=btn.getAttribute('data-ca');
+  function done(){ btn.textContent='Copied!'; setTimeout(function(){ btn.textContent='Copy CA'; },2000); }
+  function fallback(){
+    var t=document.createElement('textarea'); t.value=ca; t.setAttribute('readonly','');
+    t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ btn.textContent='Select the CA to copy'; }
+    document.body.removeChild(t);
+  }
+  btn.addEventListener('click', function(){
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(ca).then(done, fallback); }
+    else fallback();
+  });
+})();
+</script>
 </body>
 </html>
